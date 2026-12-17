@@ -35,7 +35,10 @@ def main() -> None:
     output_dir = Path("/output")
     output_dir.mkdir(parents=True, exist_ok=True)
     output_file = output_dir / "entry.txt"
-    output_file.write_text(ENTRY, encoding="utf-8")
+    with open(output_file, "w", encoding="utf-8") as handle:
+        handle.write(ENTRY)
+        handle.flush()
+        os.fsync(handle.fileno())
     os.chmod(output_file, 0o644)
 
 
